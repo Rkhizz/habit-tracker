@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1D9E75" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- This links your CSS file to this HTML file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== TOP NAVIGATION TABS ===== -->
+  <div class="top-bar">
+    <h1 class="app-title">My Tracker</h1>
+    <div class="tabs">
+      <!-- onclick calls a JavaScript function to switch pages -->
+      <button class="tab active" onclick="showPage('habits', this)">Habits</button>
+      <button class="tab" onclick="showPage('goals', this)">Goals</button>
+    </div>
+  </div>
+
+  <!-- ===== PAGE 1: HABITS ===== -->
+  <div class="page active" id="page-habits">
+
+    <!-- Week navigation: go back or forward one week -->
+    <div class="week-nav">
+      <button class="nav-btn" onclick="changeWeek(-1)">&#8249;</button>
+      <span id="week-label">Week of ...</span>
+      <button class="nav-btn" onclick="changeWeek(1)">&#8250;</button>
+    </div>
+
+    <!-- Add a new habit input area -->
+    <div class="add-habit-row">
+      <input
+        type="text"
+        id="new-habit-input"
+        class="add-input"
+        placeholder="Add a new habit..."
+        maxlength="30"
+      />
+      <button class="add-btn" onclick="addHabit()">+ Add</button>
+    </div>
+
+    <!-- The habit table will be built here by JavaScript -->
+    <div class="table-wrap">
+      <div class="week-header">
+        <div class="habit-name-header">Habit</div>
+        <!-- Day column headers will be added by JS -->
+        <div id="day-headers" class="day-headers-row"></div>
+      </div>
+      <!-- Each habit row is inserted here by JavaScript -->
+      <div id="habits-list"></div>
+    </div>
+
+    <!-- Progress bars section -->
+    <div class="section-label">Weekly progress</div>
+    <div id="progress-list"></div>
+
+    <!-- Motivation quote box -->
+    <div class="section-label">Motivation</div>
+    <div class="quote-card">
+      <div class="quote-icon">"</div>
+      <!-- textarea lets user type and edit their quote -->
+      <textarea
+        id="motivation-text"
+        class="quote-textarea"
+        placeholder="Write something that keeps you going..."
+        rows="3"
+        oninput="saveMotivation()"
+      ></textarea>
+    </div>
+
+  </div><!-- end page-habits -->
+
+
+  <!-- ===== PAGE 2: GOALS ===== -->
+  <div class="page" id="page-goals">
+
+    <p class="goals-intro">Set your top 3 priorities. Be specific and honest with yourself.</p>
+
+    <!-- Goal Card 1 - Top priority -->
+    <div class="goal-card priority-1">
+      <div class="goal-header">
+        <span class="priority-badge p1">Priority 1</span>
+        <span class="goal-subtitle">Must achieve</span>
+      </div>
+      <textarea
+        id="goal-1"
+        class="goal-textarea"
+        placeholder="Your single most important goal this month or year..."
+        rows="4"
+        oninput="saveGoals()"
+      ></textarea>
+    </div>
+
+    <!-- Goal Card 2 -->
+    <div class="goal-card priority-2">
+      <div class="goal-header">
+        <span class="priority-badge p2">Priority 2</span>
+        <span class="goal-subtitle">Important</span>
+      </div>
+      <textarea
+        id="goal-2"
+        class="goal-textarea"
+        placeholder="Your second most important goal..."
+        rows="4"
+        oninput="saveGoals()"
+      ></textarea>
+    </div>
+
+    <!-- Goal Card 3 -->
+    <div class="goal-card priority-3">
+      <div class="goal-header">
+        <span class="priority-badge p3">Priority 3</span>
+        <span class="goal-subtitle">Good to achieve</span>
+      </div>
+      <textarea
+        id="goal-3"
+        class="goal-textarea"
+        placeholder="Your third goal — nice to have done..."
+        rows="4"
+        oninput="saveGoals()"
+      ></textarea>
+    </div>
+
+  </div><!-- end page-goals -->
+
+ <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/habit-tracker/sw.js');
+    });
+  }
+</script>
+  <!-- This links your JavaScript file — always at the BOTTOM of body -->
+  <script src="app.js"></script>
+
+</body>
+</html>
